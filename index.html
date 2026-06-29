@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a0d1c" />
+  <title>A small story about us…</title>
+  <meta name="description" content="A little story, and one big question." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================== AUDIO CONTROL ============================== -->
+  <button id="audioToggle" class="audio-toggle" aria-label="Toggle music" aria-pressed="false" hidden>
+    <span class="audio-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="audio-label">music</span>
+  </button>
+
+  <!-- ============================== PROGRESS RAIL ============================== -->
+  <div class="progress-rail" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <!-- Floating hearts layer (sparse) -->
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <!-- ============================== 0. LOADING ============================== -->
+  <section id="loader" class="loader" aria-label="Loading">
+    <div class="loader-inner">
+      <div class="loader-spark" aria-hidden="true"></div>
+      <h1 class="loader-title">A small story about us<span class="dots"><span>.</span><span>.</span><span>.</span></span></h1>
+      <p class="loader-sub">Every great story starts somewhere. Ours started with a simple hello.</p>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+      <button id="beginBtn" class="begin-btn" type="button">Begin <span class="arrow">↓</span></button>
+    </div>
+  </section>
+
+  <!-- ============================== MAIN ============================== -->
+  <main id="story" class="story" aria-hidden="true">
+
+    <!-- ---------------- 1. HERO ---------------- -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow reveal">our story · chapter one</p>
+        <h2 class="hero-line hero-line-1 reveal">I wasn't looking for you.</h2>
+        <h2 class="hero-line hero-line-2 reveal">But somehow, I found my favorite person.</h2>
+        <p class="hero-copy reveal">
+          I thought you would be another conversation. Instead, you became the
+          person I wanted to talk to every day.
+        </p>
+        <button class="cta cta-primary reveal" data-scroll-to="#timeline">Continue</button>
+      </div>
+
+      <div class="scroll-hint reveal" aria-hidden="true">
+        <span>scroll</span>
+        <span class="mouse"><span class="wheel"></span></span>
+      </div>
+    </section>
+
+    <!-- ---------------- 2. THE STORY / TIMELINE ---------------- -->
+    <section class="timeline-section" id="timeline">
+      <header class="section-head reveal">
+        <p class="eyebrow">the beginning</p>
+        <h2 class="section-title">How It Started</h2>
+      </header>
+
+      <div class="timeline">
+        <span class="timeline-spine" aria-hidden="true"></span>
+
+        <article class="tl-card reveal" data-side="left">
+          <div class="tl-photo" data-label="Add a photo"></div>
+          <div class="tl-body">
+            <span class="tl-date">February 14<sup>th</sup></span>
+            <h3 class="tl-heading">The First Conversation</h3>
+            <p>We were supposed to exchange a few messages and move on with our day. Somehow, neither of us did.</p>
+          </div>
+        </article>
+
+        <article class="tl-card reveal" data-side="right">
+          <div class="tl-photo" data-label="Add a photo"></div>
+          <div class="tl-body">
+            <span class="tl-date">February 21<sup>st</sup></span>
+            <h3 class="tl-heading">The First Laugh</h3>
+            <p>You laughed at my terrible joke. I knew then that you were either very kind or had questionable taste.</p>
+          </div>
+        </article>
+
+        <article class="tl-card reveal" data-side="left">
+          <div class="tl-photo" data-label="Add a photo"></div>
+          <div class="tl-body">
+            <span class="tl-date">March 4<sup>th</sup></span>
+            <h3 class="tl-heading">The First Inside Joke</h3>
+            <p>What started as a random comment somehow became something only we understood.</p>
+          </div>
+        </article>
+
+        <article class="tl-card reveal" data-side="right">
+          <div class="tl-photo" data-label="Add a photo"></div>
+          <div class="tl-body">
+            <span class="tl-date">April 17<sup>th</sup></span>
+            <h3 class="tl-heading">The Moment I Realized You Mattered</h3>
+            <p>I caught myself wanting to tell you about everything that happened in my day. That's when I knew something had changed.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------------- 3. THINGS ABOUT YOU (flip cards) ---------------- -->
+    <section class="reasons-section" id="reasons">
+      <header class="section-head reveal">
+        <p class="eyebrow">reasons i like you</p>
+        <h2 class="section-title">Things About You</h2>
+        <p class="section-sub">Tap a card.</p>
+      </header>
+
+      <div class="cards-grid" id="reasonsGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ---------------- 4. FAVORITE MEMORIES (polaroids) ---------------- -->
+    <section class="memories-section" id="memories">
+      <header class="section-head reveal">
+        <p class="eyebrow">moments i keep</p>
+        <h2 class="section-title">Our Favorite Memories</h2>
+        <p class="section-sub">Tap a polaroid to open it.</p>
+      </header>
+
+      <div class="polaroid-scatter" id="polaroidScatter">
+        <!-- polaroids injected by JS -->
+      </div>
+    </section>
+
+    <!-- ---------------- 5. WHAT YOU MEAN TO ME ---------------- -->
+    <section class="mean-section" id="mean">
+      <div class="mean-inner">
+        <h2 class="mean-lead reveal">You've become one of the most important parts of my life.</h2>
+        <ul class="mean-list">
+          <li class="reveal">You became the person I look for first.</li>
+          <li class="reveal">You became the person I want to tell everything.</li>
+          <li class="reveal">You became part of my routines.</li>
+          <li class="reveal">You became part of my plans.</li>
+          <li class="reveal">You became part of my future.</li>
+          <li class="reveal">You became someone I can't imagine not having around.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------------- 6. THE FUTURE ---------------- -->
+    <section class="future-section" id="future">
+      <div class="future-sky" aria-hidden="true"></div>
+      <header class="section-head reveal">
+        <p class="eyebrow">if you'll have me</p>
+        <h2 class="section-title">What I'd Like Next</h2>
+      </header>
+
+      <ul class="future-list" id="futureList">
+        <li class="reveal">More dates</li>
+        <li class="reveal">More adventures</li>
+        <li class="reveal">More late-night conversations</li>
+        <li class="reveal">More memories</li>
+        <li class="reveal">More terrible jokes</li>
+        <li class="reveal">More spontaneous plans</li>
+        <li class="reveal">More photos together</li>
+        <li class="reveal">More reasons to smile</li>
+        <li class="reveal future-us">More us</li>
+      </ul>
+    </section>
+
+    <!-- ---------------- BONUS: COUNTDOWN ---------------- -->
+    <section class="counter-section" id="counter">
+      <header class="section-head reveal">
+        <p class="eyebrow">since the first hello</p>
+        <h2 class="section-title">How long I've known you</h2>
+      </header>
+      <div class="counter-grid reveal" id="counterGrid" aria-live="polite">
+        <div class="counter-cell"><span class="counter-num" data-unit="days">0</span><span class="counter-lbl">days</span></div>
+        <div class="counter-cell"><span class="counter-num" data-unit="hours">0</span><span class="counter-lbl">hours</span></div>
+        <div class="counter-cell"><span class="counter-num" data-unit="minutes">0</span><span class="counter-lbl">minutes</span></div>
+        <div class="counter-cell"><span class="counter-num" data-unit="seconds">0</span><span class="counter-lbl">seconds</span></div>
+      </div>
+    </section>
+
+    <!-- ---------------- BONUS: PLAYLIST ---------------- -->
+    <section class="playlist-section" id="playlist">
+      <header class="section-head reveal">
+        <p class="eyebrow">on repeat</p>
+        <h2 class="section-title">Songs That Remind Me Of You</h2>
+        <p class="section-sub">A little soundtrack for us.</p>
+      </header>
+      <ul class="playlist" id="playlistList">
+        <!-- injected by JS -->
+      </ul>
+    </section>
+
+    <!-- ---------------- BONUS: VOICE NOTE ---------------- -->
+    <section class="voice-section" id="voice">
+      <div class="voice-card reveal">
+        <p class="eyebrow">a voice note</p>
+        <h3 class="voice-title">Press play</h3>
+        <div class="voice-player">
+          <button class="voice-btn" id="voiceBtn" aria-label="Play voice note">
+            <span class="voice-play">▶</span>
+          </button>
+          <div class="voice-wave" id="voiceWave" aria-hidden="true"></div>
+          <span class="voice-time" id="voiceTime">0:00</span>
+        </div>
+        <p class="voice-caption">A few seconds of how you make everything feel.</p>
+      </div>
+    </section>
+
+    <!-- ---------------- BONUS: MEMORY MAP ---------------- -->
+    <section class="map-section" id="map">
+      <header class="section-head reveal">
+        <p class="eyebrow">places that became ours</p>
+        <h2 class="section-title">Our Little Map</h2>
+        <p class="section-sub">Tap a pin.</p>
+      </header>
+      <div class="map-wrap reveal">
+        <div class="map-canvas" id="mapCanvas" aria-label="An illustrated map of our places">
+          <!-- pins injected by JS -->
+        </div>
+        <p class="map-readout" id="mapReadout">Choose a pin to remember the place.</p>
+      </div>
+    </section>
+
+    <!-- ---------------- BONUS: SCRAPBOOK ---------------- -->
+    <section class="scrapbook-section" id="scrapbook">
+      <header class="section-head reveal">
+        <p class="eyebrow">a digital scrapbook</p>
+        <h2 class="section-title">Bits & Pieces of Us</h2>
+      </header>
+      <div class="scrapbook" id="scrapbook">
+        <!-- injected by JS -->
+      </div>
+    </section>
+
+    <!-- ---------------- 7. THE BIG QUESTION ---------------- -->
+    <section class="question-section" id="question">
+      <div class="q-stage" id="qStage">
+        <p class="q-line" data-step="1">So…</p>
+        <p class="q-line" data-step="2">I have one question.</p>
+        <p class="q-line q-small" data-step="3">Over the last few months, you've become one of the best parts of my life.</p>
+        <p class="q-line q-small" data-step="4">I don't want to wonder what this could become anymore.</p>
+        <h2 class="q-final" data-step="5">Will you be my girlfriend?</h2>
+
+        <div class="q-buttons" data-step="6">
+          <button class="cta cta-yes" id="btnYes">Yes <span class="heart">❤</span></button>
+          <button class="cta cta-yes cta-yes-big" id="btnYesBig">Absolutely yes <span class="heart">❤</span></button>
+        </div>
+
+        <button class="q-start-btn" id="qStartBtn" type="button" hidden>Begin</button>
+      </div>
+    </section>
+
+    <!-- ---------------- 8. THE YES / FINALE ---------------- -->
+    <section class="finale-section" id="finale" hidden>
+      <div class="finale-inner">
+        <div class="finale-spark" aria-hidden="true">❤</div>
+        <h2 class="finale-title">You just made me the happiest person alive.</h2>
+        <p class="finale-sub">I can't wait to see what happens next.</p>
+        <button class="cta cta-primary" id="nextChapterBtn">Start Our Next Chapter</button>
+        <p class="finale-foot" id="finaleFoot" hidden>To be continued — by us.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Secret note popup -->
+  <div class="note-pop" id="notePop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="note-pop-card">
+      <button class="note-pop-close" id="notePopClose" aria-label="Close">×</button>
+      <span class="note-pop-kicker">a secret note</span>
+      <p class="note-pop-text" id="notePopText"></p>
+    </div>
+  </div>
+
+  <!-- Easter egg hint toast -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
